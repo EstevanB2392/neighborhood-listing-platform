@@ -1,8 +1,14 @@
 # Lab 2: component gallery and verification
 
+Repository: https://github.com/EstevanB2392/neighborhood-listing-platform
+
+Pull request: https://github.com/EstevanB2392/neighborhood-listing-platform/pull/8
+
+Branch: `refactor/ethan-lab2` · Gallery route: `/lab2`
+
 ## Scope and hierarchy
 
-Visit `/lab2` on the development server or deployment for this branch. The original home page and PropertyCard are preserved so this work can be reviewed independently of Lab 1. The gallery's PropertyCard is in `src/components/lab2/PropertyCard.tsx`; all gallery components use shared types from `src/types/index.ts`.
+The original home page and PropertyCard are preserved. The gallery uses its own components in src/components/lab2 and shared domain types in src/types/index.ts.
 
 - Lab2Page
   - ListingGallery
@@ -13,50 +19,60 @@ Visit `/lab2` on the development server or deployment for this branch. The origi
   - Linked property details
   - Linked sponsor details
 
-Property data requires every field used by the card and details view, including explicit image alt text. Sponsor data requires a business name, description, and link destination. Maximum price is optional and represented as null; no essential display fields are optional.
+Property fields are required because the cards and detail sections use them, including explicit illustration alt text and descriptions. Sponsor name, description, and destination are required. Maximum price uses null for no limit. All sample listings and the sponsor are fictional. Favorite state lasts while a card remains mounted; filtering it out or reloading resets that state.
 
-All data is fictional. Favorites use component state and reset if a card is unmounted by filtering or the page is reloaded. Sponsor and property links target actual sections on this page.
+## Before and after
 
-## Changes and rationale
-
-| Previous supplied implementation | Gallery implementation | Reason |
+| Supplied implementation | Lab 2 gallery implementation | Reason |
 |---|---|---|
-| One property rendered directly on the home page | Three typed properties rendered with stable keys | Demonstrate reusable components and list rendering |
-| Sample image file absent | Dedicated SVG placeholder with explicit illustration alt text | Avoid a missing image and misleading photographic description |
-| Favorite only logs a message | Favorite toggles a pressed state and visible text | Make the control perform a visible action |
-| No filters | Labeled form, select controls, maximum price, submit button | Provide a keyboard-oriented search interface |
-| No sponsor component | Visible Sponsored label and business-specific link | Make sponsorship and destination explicit |
-| Single card | One column by default, two from 768px, three from 1280px | Match the required layout breakpoints |
+| One listing on the home page | Three typed listings rendered with stable IDs | Reusable components and list rendering |
+| Referenced image absent from archive | Local illustration with explicit placeholder alt text | Avoid missing images and misleading descriptions |
+| Favorite only logged a message | Pressed-state toggle and visible label change | Give the button an observable function |
+| No filters | Labeled city/bedroom controls and optional maximum price | Provide working search with validation |
+| No sponsor banner | Sponsored label and business-specific link | Identify sponsorship and destination |
+| No listing grid | 1/2/3 columns at the required widths | Responsive layout |
 
-## Executed checks
+## Automated results
 
-The assistant ran `node --test tests/lab2-filters.test.mjs` with Node v24.22.3: **6 tests passed, 0 failed**. Coverage includes default results, combined filters, inclusive budget boundary, empty results, blank budgets, valid decimal budgets, and rejection of nonpositive or nonfinite budgets. These are logic tests, not browser accessibility tests.
-
-The assistant parsed the SVG XML, checked sample IDs, checked local image and anchor references, and compared all original files except docs/ai-log.md byte-for-byte with the supplied ZIP. Only new files and a new central log row are included.
-
-An offline dependency installation attempt failed with ENOTCACHED for zod-validation-error. The earlier online install attempt for the same supplied lockfile failed with HTTP 403. Lint, build, browser checks, and Lighthouse were not executable in this environment and are not reported as passing.
-
-## Automated checks on GitHub
-
-`.github/workflows/lab2-validation.yml` runs on pull requests and supports manual dispatch. It installs locked dependencies, runs the filter tests, runs lint, and builds the production application on Node 24. Inspect the actual run results before recording a pass. GitHub Actions availability and successful package installation have not been established here.
-
-## Browser verification procedure and current status
-
-These steps have NOT been executed. A source inspection does not establish WCAG compliance.
-
-| Check | Procedure and expected behavior | Actual result |
+| Check | Actual result | Evidence |
 |---|---|---|
-| Keyboard | Use Tab and Shift+Tab from the skip link through filters, card links/buttons, and sponsor link; focus remains visible | Not run |
-| Filter submission | Select Los Angeles and 3+ bedrooms, enter 725000, then press Enter; only 123 Elm Street remains | Not run |
-| Invalid budget | Enter -1 and submit; focus returns to maximum price, the field is marked invalid, and a message explains the correction | Not run |
-| Empty results | Select Pasadena and set maximum price to 800000; an explanatory empty state appears | Not run |
-| Favorite | Use Space or Enter on Favorite; pressed state and visible label toggle | Not run |
-| Links | Activate property and sponsor links; each reaches the matching details section | Not run |
-| Responsive | At 375px show one column, at 768px two, at 1280px three, without horizontal scrolling | Not run |
-| Console | Reload /lab2 and inspect browser console and terminal output | Not run |
-| Lighthouse | Run an accessibility audit on /lab2 and record the actual score and specific findings | Not run; no score claimed |
+| Filter logic | 6 tests passed, 0 failed in the assistant environment; GitHub filter-test step also passed | Node test output and GitHub validate screenshot supplied by Ethan |
+| Locked dependency installation | Passed on GitHub | Successful Install locked dependencies step |
+| Lint | Passed on GitHub | Successful Lint step |
+| Production build | Passed on GitHub | Successful Production build step |
+| Static checks | SVG XML parsed; sample IDs, local image reference, detail anchors, and grid classes checked | Assistant source inspection |
+| Original source preservation | Original files outside docs/ai-log.md matched the supplied archive | Assistant byte comparison |
 
-To run locally after cloning and checking out the branch:
+The successful validate job completed in 1m25s. Initial assistant dependency installation was blocked; that failure is preserved in the provenance log rather than misreported as a successful local build.
+
+Tests cover all/default results, combined city/bedroom/budget filters, an inclusive price boundary, empty results, blank/whitespace budgets, decimal budgets, and rejection of zero, negative, nonnumeric, and infinite budgets.
+
+## Browser checks reported by Ethan
+
+Environment: the /lab2 development page served by GitHub Codespaces, viewed in Microsoft Edge. Results below record Ethan's reports during this conversation; the assistant did not operate the browser.
+
+| Check | Observed result reported by Ethan |
+|---|---|
+| Initial content | Three cards, their illustrations, and the Sponsored banner appeared |
+| Combined filters | Los Angeles + 3 or more bedrooms + maximum price 725000 left only 123 Elm Street |
+| Invalid budget | Submitting -1 displayed an error and returned focus to the price field |
+| Clear filters | All cities + Any bedrooms + blank maximum price restored all three cards |
+| Favorite keyboard interaction | Tab reached the button with visible focus; Space changed Favorite to Favorited and back |
+| Property details link | Tab and Enter reached the matching details section |
+| Sponsor link | Tab and Enter reached the Community Market details section |
+| 375px width | One property column, no reported clipping or sideways scrolling |
+| 768px width | Two property columns, no reported clipping or sideways scrolling |
+| 1280px width | Three property columns, no reported clipping or sideways scrolling |
+| Console/hydration issue | Warning disappeared after Grammarly site access was changed and the page reopened |
+| Lighthouse accessibility | Ethan reported 100 after being instructed to run the desktop accessibility audit |
+
+The browser reports cover the interactions listed above; no screen-reader session or exhaustive assistive-technology certification is claimed. No Lighthouse failures were reported, and no exported audit report was supplied. A score of 100 does not establish complete WCAG compliance.
+
+## Extension warning diagnosis
+
+The hydration error showed data-new-gr-c-s-check-loaded and data-gr-ext-installed on body. These attributes were injected by Grammarly. Turning off suggestions alone did not remove the injection. Ethan changed the extension's site access to On click and reopened the forwarded page; he reported the error was gone. Application markup was not altered to hide the warning.
+
+## Reproduce
 
 ```bash
 npm ci
@@ -66,8 +82,10 @@ npm run build
 npm run dev
 ```
 
-Open http://localhost:3000/lab2. Browser keyboard, responsive, and Lighthouse evidence remain required even when automated logic tests pass.
+Open /lab2 on the local or forwarded server. The workflow .github/workflows/lab2-validation.yml runs tests, lint, and build on PRs. Browser and Lighthouse checks above were completed against Codespaces, not the inaccessible Vercel preview or a post-merge production deployment.
 
-## Partner review
+## Peer review and submission
 
-Before merging, Estevan must independently identify one specific strength, one risk, and one recommendation he actually tested. Approval alone is not a record of those findings. Driver/navigator role rotation has not been documented for this remediation; do not invent a session or review.
+Ethan's implementation, tool decisions, and recorded verification are ready for peer review. Estevan must independently document one strength, one risk, and one tested recommendation, and any requested changes must be addressed before merging. Review feedback is not prewritten or attributed to him here.
+
+Submission references: repository and PR URLs above; demonstrate route /lab2. Individual tool entries are in docs/ai/ethan-lab2.md and indexed in docs/ai-log.md. Instructor pdt605 already has access, as confirmed by Ethan.
