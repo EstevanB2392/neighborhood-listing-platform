@@ -1,0 +1,31 @@
+name: Lab 3 data contract validation
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Check generated types
+        run: node scripts/generate-lab3-types.mjs --check
+      - name: Validate seed and record sample errors
+        run: node scripts/validate-lab3.mjs --evidence
+      - name: Test existing filters and data contract
+        run: node --test tests/lab2-filters.test.mjs tests/lab3-contract.test.mjs
+      - name: Lint
+        run: npm run lint
+      - name: Production build
+        run: npm run build

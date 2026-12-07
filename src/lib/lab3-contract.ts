@@ -20,9 +20,9 @@ export type GalleryData = {
 const ajv = new Ajv2020({ allErrors: true, strict: true, coerceTypes: false, removeAdditional: false, useDefaults: false });
 addFormats(ajv);
 const validateDatasetShape = ajv.compile<ListingDataset>(schema);
-const propertyValidator = ajv.getSchema<ContractProperty>(`${schema.$id}#/$defs/property`);
-if (!propertyValidator) throw new Error("Property schema was not compiled");
-const validatePropertyShape = propertyValidator;
+const validatePropertyShape = ajv.compile<ContractProperty>({
+  $ref: `${schema.$id}#/$defs/property`,
+});
 
 function schemaIssues(): ValidationIssue[] {
   return (validateDatasetShape.errors ?? []).map((error) => ({

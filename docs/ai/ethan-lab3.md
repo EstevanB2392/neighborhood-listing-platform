@@ -1,6 +1,6 @@
 # Ethan Franklin — Lab 3 provenance
 
-Contributor: ethanfranklinca. Branch: refactor/ethan-lab3, based on refactor/ethan-lab2 to reuse the Week 2 components. PR number will be recorded after creation.
+Contributor: ethanfranklinca. Branch: refactor/ethan-lab3, based on refactor/ethan-lab2 to reuse the Week 2 components. Contribution commits and review history are associated with this branch's pull request.
 
 ## Tool use and individual decisions
 
@@ -24,4 +24,14 @@ Original generation instructions: fictional Los Angeles/Pasadena homes, USD sale
 
 The first corrective prompt explicitly requested a direct dataset rather than response:string. The screenshot then established that the generation setting still forced response:string. The corrected AI Studio schema was a flattened compatible subset; the repository's strict Draft 2020-12 schema remained unchanged and authoritative. Raw responses and layer-specific validation reports are saved under data/generated, and screenshots are under docs/evidence/lab3.
 
-These tool interactions happened after the code-generation process had begun; this log records their real order rather than claiming a different historical workflow. Runtime tests/lint/build and browser results will be finalized after their actual runs. Team review is not claimed in advance.
+These tool interactions happened after the code-generation process had begun; this log records their real order rather than claiming a different historical workflow. Runtime validation, tests, lint, and build subsequently passed in Codespaces; Ethan also reported all six requested browser checks passing. Team review is not claimed in advance.
+
+## Completed verification
+
+The first production build failed because TypeScript did not narrow unknown input through the retrieved property validator. ChatGPT supplied a fix using Ajv's typed compile method. Ethan applied it and reran the complete check runner, which reported all checks passed. Runtime validation was retained.
+
+Ethan then reported passing browser checks for dataset counts, filters, favorites, property details, sponsor relationships, voice-summary text, invalid-data rejection, and console errors.
+
+Actual command results are recorded in docs/evidence/lab3/check-results.json and runtime-validation.json. Browser results are identified as Ethan's reports. No Lab 3 Lighthouse score, reviewer approval, or unperformed test is claimed.
+
+Commit reference: Finalize Lab 3 validation and verification evidence.

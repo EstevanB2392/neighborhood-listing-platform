@@ -1,40 +1,55 @@
 # Lab 3 verification
 
-Branch: refactor/ethan-lab3. This branch starts from refactor/ethan-lab2 because it reuses the Lab 2 components. Keep the dependency visible in the PR; merge Lab 2 before Lab 3.
+Branch: refactor/ethan-lab3
 
-## Assistant checks actually executed
+## Automated checks
 
-- Python jsonschema validated the Draft 2020-12 schema itself.
-- All five regenerated property records and both sponsors passed the strict dataset schema with format checking.
-- Property and sponsor IDs were unique; all seven property-sponsor references resolve.
-- The final direct dataset equals the extracted dataset from the first wrapped attempt.
-- One valid record passed and the four required invalid fixtures failed for required, minimum, pattern, and additionalProperties respectively.
-- The generated TypeScript file matched the canonical schema using the Node generator check.
+The Codespaces command runner reported:
+PASS: all Lab 3 command checks completed
 
-Evidence is under docs/evidence/lab3 and data/generated. Python results are not mislabeled as Ajv results.
+Passed checks:
+- Generated TypeScript matches the canonical JSON Schema.
+- All five seed properties and both sponsors pass runtime validation.
+- The valid fixture passes.
+- Missing ID, negative price, bad ZIP, and unknown-field fixtures fail for their expected reasons.
+- Lab 2 filter tests and Lab 3 contract tests pass.
+- Lint passes.
+- Production build passes.
 
-## Checks to execute in Codespaces
+Actual command output and validator errors are preserved in:
+- docs/evidence/lab3/check-results.json
+- docs/evidence/lab3/runtime-validation.json
 
-Use Node 24, then run node scripts/setup-lab3.mjs once. It installs Ajv and ajv-formats, updates package.json/package-lock.json, and copies config/lab3-validation.yml to .github/workflows/lab3-validation.yml. The workflow template is stored in an ordinary folder so GitHub browser upload does not reject a hidden .github folder.
+The first build exposed a TypeScript narrowing error in the property validator. Using Ajv's typed compile method corrected the declaration while retaining runtime validation. The complete check runner passed afterward.
 
-Run npm run check:lab3. It executes generated-type consistency, runtime seed/fixture validation, Lab 2 and Lab 3 tests, lint, and production build. It records actual output in docs/evidence/lab3/check-results.json and runtime-validation.json. No passed result is prewritten for these commands.
+## Browser checks
 
-Run npm run dev and open /lab3. If a server is already running, use its port instead of starting a duplicate.
+Ethan reported that all six requested checks passed in Codespaces:
+1. /lab3 reports five properties, two sponsors, and seven relationships.
+2. Filters and the Favorite toggle work.
+3. Property links reach matching details with square footage, amenities, and sponsor names.
+4. Five voice-response summaries appear.
+5. /lab3/rejected shows the missing-ID error and no cards, sponsor banners, or voice summaries.
+6. Reloading both pages produces no reported console errors.
 
-## Browser checks and current status
+These are user-reported browser results. No Lab 3 Lighthouse score or screen-reader audit is claimed.
 
-| Check | Expected result | Actual result |
-|---|---|---|
-| Valid dataset | Five cards, two sponsor banners, seven relationships | Not yet run |
-| Lab 2 component reuse | City/bedroom/price filters and Favorite toggle operate | Not yet run |
-| Property details | Details links reach matching sections, including square footage and amenities | Not yet run |
-| Sponsor relationships | Property details show the correct catalog sponsor names | Not yet run |
-| Voice-response text | Five synthetic summaries use only validated facts | Not yet run |
-| Invalid dataset | /lab3/rejected shows validation errors and zero cards/banners/summaries | Not yet run |
-| Browser console | No application errors after reload; extension injection tracked separately | Not yet run |
+## Structured-output evidence
 
-## Evidence and peer review
+Three raw AI Studio attempts are preserved under data/generated.
+The first two failed because the generation setting forced a response string.
+Correcting that setting produced the direct dataset accepted by the strict validator.
+No listing values were silently repaired and the canonical schema was not weakened.
+Screenshots are under docs/evidence/lab3.
 
-AI Studio screenshots record the prompt/settings and incorrect response-string schema; raw responses document the correction. No real client records or credentials were used. Gemini's response is preserved verbatim in docs/ai/gemini-lab3-response.txt.
+## Design and provenance
 
-Estevan is the reviewer requested by Ethan. A substantive peer review must be written by him before merge; review comments and approval are not prewritten or claimed here.
+Decision record: docs/adr/001-data-contract.md
+Individual tool entries: docs/ai/ethan-lab3.md
+Central index: docs/ai-log.md
+
+## Review
+
+Implementation and verification are ready for Estevan's substantive review.
+This branch depends on Lab 2; merge Lab 2 before Lab 3.
+Reviewer comments and approval are not claimed in advance.
