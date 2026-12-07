@@ -1,0 +1,59 @@
+{
+  "validator": "Python jsonschema Draft202012Validator",
+  "checks": [
+    {
+      "fixture": "valid-property",
+      "expected_keyword": null,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "fixture": "missing-id",
+      "expected_keyword": "required",
+      "passed": true,
+      "errors": [
+        {
+          "path": "/",
+          "keyword": "required",
+          "message": "'property_id' is a required property"
+        }
+      ]
+    },
+    {
+      "fixture": "negative-price",
+      "expected_keyword": "minimum",
+      "passed": true,
+      "errors": [
+        {
+          "path": "/price",
+          "keyword": "minimum",
+          "message": "-1 is less than the minimum of 0"
+        }
+      ]
+    },
+    {
+      "fixture": "bad-zip",
+      "expected_keyword": "pattern",
+      "passed": true,
+      "errors": [
+        {
+          "path": "/zip_code",
+          "keyword": "pattern",
+          "message": "'90026-1234' does not match '^[0-9]{5}$'"
+        }
+      ]
+    },
+    {
+      "fixture": "unknown-field",
+      "expected_keyword": "additionalProperties",
+      "passed": true,
+      "errors": [
+        {
+          "path": "/",
+          "keyword": "additionalProperties",
+          "message": "Additional properties are not allowed ('hoa_monthly' was unexpected)"
+        }
+      ]
+    }
+  ]
+}

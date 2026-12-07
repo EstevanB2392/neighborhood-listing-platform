@@ -1,0 +1,139 @@
+{
+  "synthetic": true,
+  "properties": [
+    {
+      "property_id": "prop-001",
+      "address_line1": "1420 Silver Maple Terrace",
+      "city": "Los Angeles",
+      "state": "CA",
+      "zip_code": "90026",
+      "price": 895000,
+      "currency": "USD",
+      "bedrooms": 3,
+      "bathrooms": 2,
+      "square_feet": 1640,
+      "amenities": [
+        "parking",
+        "laundry",
+        "garden"
+      ],
+      "local_sponsors": [
+        "sponsor-001",
+        "sponsor-002"
+      ],
+      "image_url": "/lab2/house-placeholder.svg",
+      "image_alt": "Architectural illustration of a fictional California bungalow with a pitched roof and front porch.",
+      "description": "Fictional three-bedroom bungalow featuring a shaded courtyard garden, off-street parking, and in-unit laundry."
+    },
+    {
+      "property_id": "prop-002",
+      "address_line1": "742 Orange Grove Lane",
+      "city": "Pasadena",
+      "state": "CA",
+      "zip_code": "91105",
+      "price": 1240000,
+      "currency": "USD",
+      "bedrooms": 4,
+      "bathrooms": 2.5,
+      "square_feet": 2280,
+      "amenities": [
+        "parking",
+        "laundry",
+        "wheelchair_access",
+        "garden"
+      ],
+      "local_sponsors": [
+        "sponsor-002"
+      ],
+      "image_url": "/lab2/house-placeholder.svg",
+      "image_alt": "Minimalist vector illustration of a fictional residential home exterior in Pasadena.",
+      "description": "Fictional craftsman-inspired Pasadena residence with step-free entryways, spacious yard, and two-car garage."
+    },
+    {
+      "property_id": "prop-003",
+      "address_line1": "318 Echo Park Vista",
+      "city": "Los Angeles",
+      "state": "CA",
+      "zip_code": "90026",
+      "price": 625000,
+      "currency": "USD",
+      "bedrooms": 0,
+      "bathrooms": 1,
+      "square_feet": 680,
+      "amenities": [
+        "laundry",
+        "balcony"
+      ],
+      "local_sponsors": [
+        "sponsor-001"
+      ],
+      "image_url": "/lab2/house-placeholder.svg",
+      "image_alt": "Simple line illustration representing a fictional compact urban studio dwelling.",
+      "description": "Fictional open-plan studio residence offering a private upper-level balcony and convenient neighborhood access."
+    },
+    {
+      "property_id": "prop-004",
+      "address_line1": "509 Arroyo Seco Parkway",
+      "city": "Pasadena",
+      "state": "CA",
+      "zip_code": "91101",
+      "price": 975000,
+      "currency": "USD",
+      "bedrooms": 2,
+      "bathrooms": 2,
+      "square_feet": 1420,
+      "amenities": [
+        "parking",
+        "balcony",
+        "wheelchair_access"
+      ],
+      "local_sponsors": [
+        "sponsor-001",
+        "sponsor-002"
+      ],
+      "image_url": "/lab2/house-placeholder.svg",
+      "image_alt": "Clean flat-style illustration of a fictional two-story California townhome.",
+      "description": "Fictional Pasadena two-bedroom home featuring accessible ground-floor living, covered parking, and a sunny balcony."
+    },
+    {
+      "property_id": "prop-005",
+      "address_line1": "2815 Griffith Crest Way",
+      "city": "Los Angeles",
+      "state": "CA",
+      "zip_code": "90027",
+      "price": 1480000,
+      "currency": "USD",
+      "bedrooms": 4,
+      "bathrooms": 3,
+      "square_feet": 2540,
+      "amenities": [
+        "parking",
+        "laundry",
+        "garden",
+        "balcony"
+      ],
+      "local_sponsors": [
+        "sponsor-002"
+      ],
+      "image_url": "/lab2/house-placeholder.svg",
+      "image_alt": "Stylized placeholder illustration of a fictional modern hillside house in California.",
+      "description": "Fictional hillside home with terraced garden beds, wide viewing balcony, dedicated laundry room, and driveway parking."
+    }
+  ],
+  "sponsors": [
+    {
+      "sponsor_id": "sponsor-001",
+      "name": "Arroyo Fresh Market",
+      "category": "grocery",
+      "href": "https://example.com/sponsors/arroyo-fresh-market",
+      "description": "Fictional neighborhood grocery co-op offering organic produce and pantry staples for local residents."
+    },
+    {
+      "sponsor_id": "sponsor-002",
+      "name": "San Gabriel Valley Home Care",
+      "category": "home-services",
+      "href": "https://example.com/sponsors/sgv-home-care",
+      "description": "Fictional residential maintenance and landscaping service serving Pasadena and Los Angeles homeowners."
+    }
+  ]
+}

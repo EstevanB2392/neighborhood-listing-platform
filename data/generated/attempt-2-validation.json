@@ -1,0 +1,20 @@
+{
+  "schema_errors": [
+    {
+      "keyword": "additionalProperties",
+      "message": "Additional properties are not allowed ('response' was unexpected)"
+    },
+    {
+      "keyword": "required",
+      "message": "'synthetic' is a required property"
+    },
+    {
+      "keyword": "required",
+      "message": "'properties' is a required property"
+    },
+    {
+      "keyword": "required",
+      "message": "'sponsors' is a required property"
+    }
+  ]
+}
