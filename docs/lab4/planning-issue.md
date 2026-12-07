@@ -18,12 +18,14 @@ Ethan prepared this package using a clearly labeled AI-authored simulation. No r
 - [ ] Confirm or revise owners and designate a separate content reviewer/publisher.
 - [ ] Agree rotation of facilitator, developer, test/accessibility lead, and documentation/release lead; record actual contributions as they occur.
 - [ ] Confirm the content approval/withdrawal workflow and accessibility checks.
-- [ ] Create/link GitHub Project with Backlog, Ready, In Progress, Review, Done and eight cards.
+- [x] Created GitHub Project with Backlog, Ready, In Progress, Review, Done and eight cards.
 - [ ] Complete substantive PR review before merge.
 
 Requested reviewer: Estevan Brown; no approval or acceptance claimed. This team issue invites all assigned Team C collaborators without claiming their participation.
 
-Project URL: pending actual creation.
-Lab 4 PR URL: pending actual creation.
+Project URL: https://github.com/users/ethanfranklinca/projects/1
+Lab 4 PR URL: https://github.com/EstevanB2392/neighborhood-listing-platform/pull/10
 
 No outreach is requested by this issue. Future outreach requires instructor approval before recruitment and informed participant consent before interviewing; follow the full protocol.
+
+Planning issue: https://github.com/EstevanB2392/neighborhood-listing-platform/issues/11

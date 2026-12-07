@@ -40,4 +40,8 @@ Required board columns: Backlog, Ready, In Progress, Review, Done.
 
 Create eight cards with the exact US1–US8 titles and story/acceptance text above. Initially put all in Backlog; include owner proposal, priority, size, and source IDs in each description. Ready requires agreed scope, accepted owner, and testable criteria. In Progress means work actually began. Review requires an artifact and actual verification evidence. Done requires acceptance checks and the designated review. Do not mark proposals Done because documentation was written.
 
-Board URL: not yet created. Planning issue URL: not yet created. Record both after actual GitHub creation. Local files do not substitute for the required GitHub Project.
+Board URL: https://github.com/users/ethanfranklinca/projects/1
+
+Planning issue URL: https://github.com/EstevanB2392/neighborhood-listing-platform/issues/11
+
+Ethan confirmed successful creation of all eight cards through Codespaces. The board uses Backlog, Ready, In Progress, Review, and Done. Team acceptance and MVP execution remain pending.

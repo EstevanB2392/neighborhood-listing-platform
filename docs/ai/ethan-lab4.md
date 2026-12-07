@@ -107,3 +107,15 @@ Prepared commit title: Add concise Lab 4 simulated discovery and MVP planning.
 Commit reference: locate this exact title in the Lab 4 PR; no SHA is invented before commit. This entry is included in that commit.
 
 GitHub Project, eight actual cards, planning issue, PR URL, peer review, team role decisions and any later changes require actual GitHub actions. No live deployment is required for these documentation changes. Lab 4 document checks do not replace future MVP acceptance testing.
+
+## GitHub planning follow-up
+
+PR: https://github.com/EstevanB2392/neighborhood-listing-platform/pull/10
+
+Project: https://github.com/users/ethanfranklinca/projects/1
+
+Planning issue: https://github.com/EstevanB2392/neighborhood-listing-platform/issues/11
+
+Initial documentation commit: 8719424. Ethan confirmed that the Codespaces script created eight source-linked cards after authorizing Project access. ChatGPT supplied the script and this issue/link update. The script used existing backlog stories and acceptance criteria. The initial attempt could not access the private project and created no cards. Peer approval, team role acceptance, and MVP implementation remain pending.
+
+Follow-up commit: Record Lab 4 project board and planning issue.
