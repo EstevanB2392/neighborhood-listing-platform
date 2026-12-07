@@ -39,3 +39,27 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Lab 5: commit placeholders, never local credentials or runtime state
+!.env.example
+.lab5-local.json
+supabase/.temp/
+supabase/.branches/
+supabase/.env*
+supabase/signing_keys.json
+
+# Lab 5: commit placeholders, never local credentials or runtime state
+!.env.example
+.lab5-local.json
+supabase/.temp/
+supabase/.branches/
+supabase/.env*
+supabase/signing_keys.json
+
+# Lab 5: commit placeholders, never local credentials or runtime state
+!.env.example
+.lab5-local.json
+supabase/.temp/
+supabase/.branches/
+supabase/.env*
+supabase/signing_keys.json

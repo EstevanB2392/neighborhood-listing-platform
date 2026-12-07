@@ -1,0 +1,7 @@
+{
+  "source": "Ethan's reported browser verification",
+  "approvedListing": "passed",
+  "emptyStateAndRestore": "passed",
+  "loadingState": "passed",
+  "timeoutErrorAndRetryRecovery": "passed"
+}

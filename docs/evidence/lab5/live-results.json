@@ -1,0 +1,95 @@
+{
+  "passed": true,
+  "checkedAt": "2026-12-07T12:05:59.470Z",
+  "environment": "Dedicated local Supabase, real Auth tokens and PostgREST; production Next server",
+  "results": [
+    {
+      "name": "RLS enabled on all five exposed tables; service role bypass is explicit",
+      "passed": true
+    },
+    {
+      "name": "anonymous sees approved property, not drafts",
+      "passed": true
+    },
+    {
+      "name": "anonymous sees only active sponsors and fully public joins",
+      "passed": true
+    },
+    {
+      "name": "anonymous cannot read profiles or inquiries or insert inquiries",
+      "passed": true
+    },
+    {
+      "name": "owner sees own draft; other owner cannot read or edit it",
+      "passed": true
+    },
+    {
+      "name": "owner edits own draft; database updates timestamp",
+      "passed": true
+    },
+    {
+      "name": "owner cannot change approval, ownership, ID or timestamps",
+      "passed": true
+    },
+    {
+      "name": "owner cannot edit approved property or delete a property",
+      "passed": true
+    },
+    {
+      "name": "spoofed ownership and preapproved inserts are rejected",
+      "passed": true
+    },
+    {
+      "name": "profile self-promotion and profile forgery are denied",
+      "passed": true
+    },
+    {
+      "name": "sponsor owner edits inactive content; activation and active edits denied",
+      "passed": true
+    },
+    {
+      "name": "inquiry sender and property owner can read; unrelated user cannot",
+      "passed": true
+    },
+    {
+      "name": "inquiry insertion requires own sender and approved target",
+      "passed": true
+    },
+    {
+      "name": "NaN, infinities, bad ZIP, negative price and zero area are rejected",
+      "passed": true
+    },
+    {
+      "name": "malformed and insecure sponsor URLs are rejected",
+      "passed": true
+    },
+    {
+      "name": "owner deletion is restricted while published content remains",
+      "passed": true
+    },
+    {
+      "name": "GET route explicitly returns public fields and excludes drafts",
+      "passed": true
+    },
+    {
+      "name": "POST rejects missing/invalid authentication and malformed bodies",
+      "passed": true
+    },
+    {
+      "name": "POST persists own draft; PATCH edits own draft only",
+      "passed": true
+    },
+    {
+      "name": "admin approval requires verified token AND stored admin role",
+      "passed": true
+    },
+    {
+      "name": "service role can see private rows and administer approvals",
+      "passed": true
+    },
+    {
+      "name": "GET returns empty array when no listings are approved",
+      "passed": true
+    }
+  ]
+}

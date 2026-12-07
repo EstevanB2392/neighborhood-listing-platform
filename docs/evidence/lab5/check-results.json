@@ -1,0 +1,43 @@
+{
+  "passed": true,
+  "checkedAt": "2026-12-07T12:06:01.830Z",
+  "results": [
+    {
+      "name": "Lab 2 filters and Lab 3 contract regression tests",
+      "passed": true
+    },
+    {
+      "name": "Lab 5 strict request validation",
+      "passed": true
+    },
+    {
+      "name": "Lint",
+      "passed": true
+    },
+    {
+      "name": "Production build",
+      "passed": true
+    },
+    {
+      "name": "Rebuild schema from versioned migrations in clean local database",
+      "passed": true
+    },
+    {
+      "name": "Seed fictional local Auth users and records",
+      "passed": true
+    },
+    {
+      "name": "Real RLS denials, persistence, API authentication and admin authorization",
+      "passed": true
+    },
+    {
+      "name": "Misconfigured database returns safe 503",
+      "passed": true
+    },
+    {
+      "name": "Working files and fetched Git history secret-pattern scan",
+      "passed": true
+    }
+  ],
+  "browserVerification": "Not yet reported"
+}
