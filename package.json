@@ -6,9 +6,15 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "generate:lab3": "node scripts/generate-lab3-types.mjs",
+    "validate:lab3": "node scripts/validate-lab3.mjs --evidence",
+    "test:lab3": "node --test tests/lab3-contract.test.mjs",
+    "check:lab3": "node scripts/check-lab3.mjs"
   },
   "dependencies": {
+    "ajv": "8.20.0",
+    "ajv-formats": "3.0.1",
     "next": "16.3.7",
     "react": "19.2.8",
     "react-dom": "19.2.8"

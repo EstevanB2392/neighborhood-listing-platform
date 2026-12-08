@@ -1,0 +1,13 @@
+{
+  "validator": "Python jsonschema Draft202012Validator with FormatChecker",
+  "schema_valid": true,
+  "property_count": 5,
+  "sponsor_count": 2,
+  "unique_property_ids": true,
+  "unique_sponsor_ids": true,
+  "valid_sponsor_references": true,
+  "illustration_alt_text": true,
+  "matches_extracted_attempt_1": true,
+  "schema_errors": [],
+  "correction": "AI Studio response-schema configuration replaced response-string wrapper with dataset object; no listing or sponsor values were changed."
+}

@@ -1,0 +1,27 @@
+name: Lab component validation
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Test filter behavior
+        run: node --test tests/lab2-filters.test.mjs
+      - name: Lint
+        run: npm run lint
+      - name: Production build
+        run: npm run build
