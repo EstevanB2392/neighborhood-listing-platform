@@ -87,3 +87,16 @@ smoke tests, usability, Lab 7 scope, demo rehearsal and release remain pending.
 No tag or release has been created.
 
 Commit reference: Prepare Lab 8 integration, production tests and release evidence.
+
+
+## Verified GitHub PR CI
+
+PR #14: https://github.com/EstevanB2392/neighborhood-listing-platform/pull/14
+Run: https://github.com/EstevanB2392/neighborhood-listing-platform/actions/runs/47978535250
+Checked SHA: f9c710060c6f7c55d84131d75984e29fcbaae992
+Event: pull_request
+Conclusion: success; fast and integration jobs passed.
+
+This verifies the PR candidate. It does not establish CI on a merged main
+release commit, hosted deployment, usability completion or Lab 7 approval.
+Evidence: docs/evidence/lab8/github-ci-results.json.
