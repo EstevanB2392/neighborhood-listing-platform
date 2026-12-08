@@ -1,0 +1,26 @@
+{
+  "checkedAt": "2026-12-08T03:05:34.718777+00:00",
+  "passed": true,
+  "pureTests": {
+    "command": "node --test tests/lab8-data.test.mjs",
+    "groups": 3,
+    "stdout": "(node:77) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///workspace/scratch/be3f884785f0/lab8-work/src/lib/lab8-data.ts is not specified and it doesn't parse as CommonJS.\nReparsing as ES module because module syntax was detected. This incurs a performance overhead.\nTo eliminate this warning, add \"type\": \"module\" to /workspace/scratch/be3f884785f0/lab8-work/package.json.\n(Use `node --trace-warnings ...` to show where the warning was created)\n\u2714 adapts public database rows without leaking extra fields (1.191202ms)\n\u2714 empty listings remain a legitimate empty response (0.709573ms)\n\u2714 rejects malformed, duplicated, oversized and nonfinite listing responses (0.783492ms)\n\u2139 tests 3\n\u2139 suites 0\n\u2139 pass 3\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 162.287011\n"
+  },
+  "sourceSyntaxFiles": [
+    "src/lib/lab8-data.ts",
+    "tests/lab8-data.test.mjs",
+    "playwright.config.mjs",
+    "tests/e2e/midterm.spec.mjs",
+    "scripts/setup-lab8.mjs",
+    "scripts/check-lab8.mjs",
+    "scripts/release-readiness.mjs"
+  ],
+  "workflowSyntax": "parsed; expected two jobs present",
+  "installer": "file equality, repeatability, current central log and ignore-rule preservation; delivered ancestry gate retained and bypassed only in isolated harness",
+  "releaseGate": {
+    "expected": "HOLD",
+    "actualExitCode": 1,
+    "stdout": "HOLD v0.5.0 \u2014 not release-ready:\n- lab7Scope: actual completion/evidence missing\n- reviewedMainIntegration: actual completion/evidence missing\n- hostedDeployment: actual completion/evidence missing\n- privateWindowSmoke: actual completion/evidence missing\n- demo: actual completion/evidence missing\n- rollback: actual completion/evidence missing\n- usability: five real participants or documented instructor-approved alternative required\n- Current checkout is not main\n- Actual hosted HTTPS deployment URL missing\n- Integrated local production evidence missing/failing\n"
+  },
+  "limitations": "No dependency installation, TypeScript production build, Playwright/axe, Supabase, GitHub CI, hosted deployment or usability execution in assistant environment."
+}

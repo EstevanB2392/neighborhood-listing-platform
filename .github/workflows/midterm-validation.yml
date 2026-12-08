@@ -1,0 +1,63 @@
+name: Midterm integration validation
+on:
+  pull_request:
+  push:
+    branches: [main]
+    tags: ['v0.5.0']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: midterm-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  fast:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: node --test tests/lab2-filters.test.mjs tests/lab3-contract.test.mjs tests/lab5-validation.test.mjs tests/lab6-matching.test.mjs tests/lab8-data.test.mjs
+      - run: npm run lint
+      - run: npm run build
+  integration:
+    needs: fast
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npx --no-install playwright install --with-deps chromium
+      - name: Initialize isolated local Supabase without hosted secrets
+        run: node scripts/setup-lab8.mjs
+      - name: Production-mode migration, RLS, UI and failure checks
+        run: npm run check:lab8
+      - name: Attach exact CI commit identity
+        if: always()
+        env:
+          CHECKED_SHA: ${{ github.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: node -e 'require("fs").mkdirSync("docs/evidence/lab8",{recursive:true});require("fs").writeFileSync("docs/evidence/lab8/ci-commit.json",JSON.stringify({checkedSha:process.env.CHECKED_SHA,pullRequestHeadSha:process.env.HEAD_SHA||null,event:process.env.GITHUB_EVENT_NAME},null,2))'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: midterm-evidence-${{ github.sha }}
+          path: |
+            docs/evidence/lab8/
+            test-results/lab8/
+          retention-days: 14
+      - name: Stop local Supabase without printing credentials
+        if: always()
+        run: npx --no-install supabase stop

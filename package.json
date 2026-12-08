@@ -18,7 +18,11 @@
     "setup:lab6": "node scripts/setup-lab6.mjs",
     "seed:lab6": "node scripts/seed-lab6.mjs",
     "test:lab6": "node --test tests/lab6-matching.test.mjs",
-    "check:lab6": "node scripts/check-lab6.mjs"
+    "check:lab6": "node scripts/check-lab6.mjs",
+    "setup:lab8": "node scripts/setup-lab8.mjs",
+    "test:lab8": "node --test tests/lab8-data.test.mjs",
+    "check:lab8": "node scripts/check-lab8.mjs",
+    "check:release": "node scripts/release-readiness.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "2.120.0",
@@ -30,6 +34,8 @@
     "server-only": "0.0.1"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.65.2",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
     "@types/react": "^19",
