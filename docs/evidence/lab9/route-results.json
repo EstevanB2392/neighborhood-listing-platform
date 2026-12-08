@@ -1,0 +1,75 @@
+{
+  "passed": true,
+  "checkedAt": "2026-12-08T04:03:43.498Z",
+  "environment": "Next production server, official Twilio SDK signatures, real local SQLite; no Twilio service calls",
+  "results": [
+    {
+      "name": "official SDK signature matches an independent fixed-form HMAC computation",
+      "passed": true
+    },
+    {
+      "name": "valid signed voice returns minimal XML and default-false SMS creates no confirmation",
+      "passed": true
+    },
+    {
+      "name": "missing or invalid signature has no ledger mutation",
+      "passed": true
+    },
+    {
+      "name": "wrong callback signature is rejected; forwarding headers cannot redefine the signing URL",
+      "passed": true
+    },
+    {
+      "name": "modified body, duplicate keys and malformed encoding are rejected",
+      "passed": true
+    },
+    {
+      "name": "missing required field and wrong content type are rejected with safe errors",
+      "passed": true
+    },
+    {
+      "name": "unsupported methods and oversized HTTP body are rejected",
+      "passed": true
+    },
+    {
+      "name": "enabled simulation plus trusted alpha consent creates one virtual message",
+      "passed": true
+    },
+    {
+      "name": "concurrent HTTP duplicates create only one confirmation",
+      "passed": true
+    },
+    {
+      "name": "provider retry after actual Next server restart does not create another confirmation",
+      "passed": true
+    },
+    {
+      "name": "forged consent and nonconsenting fixture cannot create a message",
+      "passed": true
+    },
+    {
+      "name": "simulated STOP persists opt-out and suppresses subsequent consented calls",
+      "passed": true
+    },
+    {
+      "name": "unknown and recipient-mismatched status callbacks do not create state",
+      "passed": true
+    },
+    {
+      "name": "known callback is idempotent and terminal state cannot regress",
+      "passed": true
+    },
+    {
+      "name": "live mode fails closed even when SMS flag is true",
+      "passed": true
+    },
+    {
+      "name": "bounded process-wide limiter returns safe 429 without IP keys",
+      "passed": true
+    },
+    {
+      "name": "application rows and captured server output contain no full fixture numbers, signing token or raw bodies",
+      "passed": true
+    }
+  ]
+}

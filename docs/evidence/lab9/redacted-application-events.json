@@ -1,0 +1,93 @@
+[
+  {
+    "event_id": "CA11111111111111111111111111111111",
+    "kind": "voice",
+    "status": "suppressed",
+    "from_suffix": "***0123",
+    "to_suffix": "***0100"
+  },
+  {
+    "event_id": "CA22222222222222222222222222222222",
+    "kind": "voice",
+    "status": "suppressed",
+    "from_suffix": "***0123",
+    "to_suffix": "***0100"
+  },
+  {
+    "event_id": "CA33333333333333333333333333333333",
+    "kind": "voice",
+    "status": "queued",
+    "from_suffix": "***0123",
+    "to_suffix": "***0100"
+  },
+  {
+    "event_id": "CA44444444444444444444444444444444",
+    "kind": "voice",
+    "status": "queued",
+    "from_suffix": "***0123",
+    "to_suffix": "***0100"
+  },
+  {
+    "event_id": "CA55555555555555555555555555555555",
+    "kind": "voice",
+    "status": "suppressed",
+    "from_suffix": "***0124",
+    "to_suffix": "***0100"
+  },
+  {
+    "event_id": "SM66666666666666666666666666666666",
+    "kind": "sms",
+    "status": "opted_out",
+    "from_suffix": "***0123",
+    "to_suffix": "***0100"
+  },
+  {
+    "event_id": "CA66666666666666666666666666666666",
+    "kind": "voice",
+    "status": "suppressed",
+    "from_suffix": "***0123",
+    "to_suffix": "***0100"
+  },
+  {
+    "event_id": "SM8ad94346da6d4eb877743504e88b46ab",
+    "kind": "status",
+    "status": "sent",
+    "from_suffix": "***0100",
+    "to_suffix": "***0123"
+  },
+  {
+    "event_id": "SM8ad94346da6d4eb877743504e88b46ab",
+    "kind": "status",
+    "status": "delivered",
+    "from_suffix": "***0100",
+    "to_suffix": "***0123"
+  },
+  {
+    "event_id": "SM8ad94346da6d4eb877743504e88b46ab",
+    "kind": "status",
+    "status": "ignored",
+    "from_suffix": "***0100",
+    "to_suffix": "***0123"
+  },
+  {
+    "event_id": "SM8ad94346da6d4eb877743504e88b46ab",
+    "kind": "status",
+    "status": "ignored",
+    "from_suffix": "***0100",
+    "to_suffix": "***0123"
+  },
+  {
+    "event_id": "CA77777777777777777777777777777777",
+    "kind": "voice",
+    "status": "suppressed",
+    "from_suffix": "***0123",
+    "to_suffix": "***0100"
+  },
+  {
+    "event_id": "CA88888888888888888888888888888888",
+    "kind": "voice",
+    "status": "suppressed",
+    "from_suffix": "***0123",
+    "to_suffix": "***0100"
+  }
+]

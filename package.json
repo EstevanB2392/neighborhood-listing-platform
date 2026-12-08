@@ -22,7 +22,11 @@
     "setup:lab8": "node scripts/setup-lab8.mjs",
     "test:lab8": "node --test tests/lab8-data.test.mjs",
     "check:lab8": "node scripts/check-lab8.mjs",
-    "check:release": "node scripts/release-readiness.mjs"
+    "check:release": "node scripts/release-readiness.mjs",
+    "setup:lab9": "node scripts/setup-lab9.mjs",
+    "test:lab9": "node --test tests/lab9-protocol.test.mjs tests/lab9-store.test.mjs",
+    "check:lab9": "node scripts/check-lab9.mjs",
+    "demo:lab9": "node scripts/demo-lab9.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "2.120.0",
@@ -31,7 +35,8 @@
     "next": "16.5.0",
     "react": "19.2.8",
     "react-dom": "19.2.8",
-    "server-only": "0.0.1"
+    "server-only": "0.0.1",
+    "twilio": "5.13.1"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
