@@ -1,0 +1,31 @@
+{
+  "raw_shape": "Object containing response string; preserved as supplied. Origin of wrapping (model output versus UI/export) not established.",
+  "raw_schema_errors": [
+    {
+      "path": "/",
+      "keyword": "additionalProperties",
+      "message": "Additional properties are not allowed ('response' was unexpected)"
+    },
+    {
+      "path": "/",
+      "keyword": "required",
+      "message": "'synthetic' is a required property"
+    },
+    {
+      "path": "/",
+      "keyword": "required",
+      "message": "'properties' is a required property"
+    },
+    {
+      "path": "/",
+      "keyword": "required",
+      "message": "'sponsors' is a required property"
+    }
+  ],
+  "extraction": "JSON.parse(raw.response); no listing values changed",
+  "extracted_schema_errors": [],
+  "properties_validated": 5,
+  "sponsors_validated": 2,
+  "unique_ids": true,
+  "sponsor_references_valid": true
+}

@@ -1,0 +1,46 @@
+{
+  "node": "v24.23.0",
+  "passed": true,
+  "results": [
+    {
+      "name": "Generated types",
+      "passed": true,
+      "exitCode": 0,
+      "stdout": "PASS: generated TypeScript shapes match the canonical schema\n",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "name": "Seed and fixtures",
+      "passed": true,
+      "exitCode": 0,
+      "stdout": "{\n  \"input\": \"data/seed/listings.json\",\n  \"valid\": true,\n  \"errors\": [],\n  \"propertyCount\": 5,\n  \"sponsorCount\": 2\n}\n",
+      "stderr": "(node:3905) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///workspaces/neighborhood-listing-platform/src/lib/lab3-contract.ts is not specified and it doesn't parse as CommonJS.\nReparsing as ES module because module syntax was detected. This incurs a performance overhead.\nTo eliminate this warning, add \"type\": \"module\" to /workspaces/neighborhood-listing-platform/package.json.\n(Use `node --trace-warnings ...` to show where the warning was created)\n",
+      "error": null
+    },
+    {
+      "name": "Lab 2 and Lab 3 tests",
+      "passed": true,
+      "exitCode": 0,
+      "stdout": "(node:3924) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///workspaces/neighborhood-listing-platform/src/lib/lab2-filters.ts is not specified and it doesn't parse as CommonJS.\nReparsing as ES module because module syntax was detected. This incurs a performance overhead.\nTo eliminate this warning, add \"type\": \"module\" to /workspaces/neighborhood-listing-platform/package.json.\n(Use `node --trace-warnings ...` to show where the warning was created)\n✔ default filters return all listings without changing the source (2.40035ms)\n✔ city, minimum bedrooms, and inclusive price combine correctly (0.244276ms)\n✔ a valid combination can return no listings (0.17682ms)\n✔ blank and whitespace maximum prices mean no price limit (0.241621ms)\n✔ a positive maximum price is parsed as a number (0.250017ms)\n✔ zero, negative, nonnumeric, and infinite maximum prices are rejected (0.726837ms)\n(node:3931) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///workspaces/neighborhood-listing-platform/src/lib/lab3-contract.ts is not specified and it doesn't parse as CommonJS.\nReparsing as ES module because module syntax was detected. This incurs a performance overhead.\nTo eliminate this warning, add \"type\": \"module\" to /workspaces/neighborhood-listing-platform/package.json.\n(Use `node --trace-warnings ...` to show where the warning was created)\n✔ a valid property passes the record schema (2.197221ms)\n✔ missing-id fails for required (0.951987ms)\n✔ negative-price fails for minimum (0.325637ms)\n✔ bad-zip fails for pattern (0.325779ms)\n✔ unknown-field fails for additionalProperties (0.297105ms)\n✔ all five generated records pass both schema and relationship checks (4.568748ms)\n✔ duplicate property IDs fail even when entire objects differ (0.377354ms)\n✔ duplicate sponsor IDs fail (0.313365ms)\n✔ dangling sponsor references fail (0.411768ms)\n✔ duplicate sponsor references and unknown amenities fail schema validation (0.707982ms)\n✔ numbers are not coerced and nonfinite values are rejected (0.319175ms)\n✔ zero price, bedrooms, and bathrooms remain intentional valid edge cases (0.25678ms)\n✔ unsafe sponsor destinations and extra sponsor/root fields fail (0.420084ms)\n✔ malformed JSON and the original wrapped responses fail without repair (0.36418ms)\n✔ exactly five records are required by the fixture envelope (0.271627ms)\n✔ validated projection produces cards, joins, and fact-based summaries (1.17312ms)\n✔ invalid records produce no projected data for the interface (0.287035ms)\nℹ tests 23\nℹ suites 0\nℹ pass 23\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 431.110757\n",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "name": "Lint",
+      "passed": true,
+      "exitCode": 0,
+      "stdout": "\n> neighborhood-listing-platform@0.1.0 lint\n> eslint\n\n",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "name": "Production build",
+      "passed": true,
+      "exitCode": 0,
+      "stdout": "\n> neighborhood-listing-platform@0.1.0 build\n> next build\n\n▲ Next.js 16.3.7 (Turbopack)\n✓ Running next.config.ts took 65ms\n\n  Creating an optimized production build ...\n✓ Compiled successfully in 1966ms\n  Running TypeScript ...\n  Finished TypeScript in 2.9s ...\n  Collecting page data using 1 worker ...\n  Generating static pages using 1 worker (0/7) ...\n  Generating static pages using 1 worker (1/7) \r\n  Generating static pages using 1 worker (3/7) \r\n  Generating static pages using 1 worker (5/7) \r\n✓ Generating static pages using 1 worker (7/7) in 261ms\n  Finalizing page optimization ...\n\nRoute (app)\n┌ ○ /\n├ ○ /_not-found\n├ ○ /lab2\n├ ○ /lab3\n└ ○ /lab3/rejected\n\n\n○  (Static)  prerendered as static content\n\n",
+      "stderr": "",
+      "error": null
+    }
+  ]
+}

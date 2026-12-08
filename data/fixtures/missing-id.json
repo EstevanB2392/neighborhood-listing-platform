@@ -1,0 +1,23 @@
+{
+  "address_line1": "1420 Silver Maple Terrace",
+  "city": "Los Angeles",
+  "state": "CA",
+  "zip_code": "90026",
+  "price": 895000,
+  "currency": "USD",
+  "bedrooms": 3,
+  "bathrooms": 2,
+  "square_feet": 1640,
+  "amenities": [
+    "parking",
+    "laundry",
+    "garden"
+  ],
+  "local_sponsors": [
+    "sponsor-001",
+    "sponsor-002"
+  ],
+  "image_url": "/lab2/house-placeholder.svg",
+  "image_alt": "Architectural illustration of a fictional California bungalow with a pitched roof and front porch.",
+  "description": "Fictional three-bedroom bungalow featuring a shaded courtyard garden, off-street parking, and in-unit laundry."
+}

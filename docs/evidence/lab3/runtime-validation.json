@@ -1,0 +1,98 @@
+{
+  "validator": "Ajv Draft 2020-12 plus application relationship checks",
+  "node": "v24.23.0",
+  "seed": {
+    "input": "data/seed/listings.json",
+    "valid": true,
+    "errors": [],
+    "propertyCount": 5,
+    "sponsorCount": 2
+  },
+  "fixtures": [
+    {
+      "fixture": "valid-property",
+      "expectedKeyword": null,
+      "passed": true,
+      "valid": true,
+      "errors": []
+    },
+    {
+      "fixture": "missing-id",
+      "expectedKeyword": "required",
+      "passed": true,
+      "valid": false,
+      "errors": [
+        {
+          "path": "/",
+          "keyword": "required",
+          "message": "must have required property 'property_id' {\"missingProperty\":\"property_id\"}"
+        }
+      ]
+    },
+    {
+      "fixture": "negative-price",
+      "expectedKeyword": "minimum",
+      "passed": true,
+      "valid": false,
+      "errors": [
+        {
+          "path": "/price",
+          "keyword": "minimum",
+          "message": "must be >= 0 {\"comparison\":\">=\",\"limit\":0}"
+        }
+      ]
+    },
+    {
+      "fixture": "bad-zip",
+      "expectedKeyword": "pattern",
+      "passed": true,
+      "valid": false,
+      "errors": [
+        {
+          "path": "/zip_code",
+          "keyword": "pattern",
+          "message": "must match pattern \"^[0-9]{5}$\" {\"pattern\":\"^[0-9]{5}$\"}"
+        }
+      ]
+    },
+    {
+      "fixture": "unknown-field",
+      "expectedKeyword": "additionalProperties",
+      "passed": true,
+      "valid": false,
+      "errors": [
+        {
+          "path": "/",
+          "keyword": "additionalProperties",
+          "message": "must NOT have additional properties {\"additionalProperty\":\"hoa_monthly\"}"
+        }
+      ]
+    }
+  ],
+  "originalWrappedResponse": {
+    "valid": false,
+    "data": null,
+    "errors": [
+      {
+        "path": "/",
+        "keyword": "required",
+        "message": "must have required property 'synthetic' {\"missingProperty\":\"synthetic\"}"
+      },
+      {
+        "path": "/",
+        "keyword": "required",
+        "message": "must have required property 'properties' {\"missingProperty\":\"properties\"}"
+      },
+      {
+        "path": "/",
+        "keyword": "required",
+        "message": "must have required property 'sponsors' {\"missingProperty\":\"sponsors\"}"
+      },
+      {
+        "path": "/",
+        "keyword": "additionalProperties",
+        "message": "must NOT have additional properties {\"additionalProperty\":\"response\"}"
+      }
+    ]
+  }
+}
