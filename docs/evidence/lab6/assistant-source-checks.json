@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "sourceSyntaxFiles": [
+    "src/lib/lab6-matching.ts",
+    "src/lib/lab6-fixture.ts",
+    "src/lib/lab6-server.ts",
+    "src/app/api/lab6/match/route.ts",
+    "src/app/api/lab6/click/route.ts",
+    "src/app/api/lab6/impressions/route.ts",
+    "tests/lab6-matching.test.mjs",
+    "scripts/seed-lab6.mjs",
+    "scripts/setup-lab6.mjs",
+    "scripts/explain-lab6.mjs",
+    "scripts/test-lab6-live.mjs",
+    "scripts/check-lab6.mjs"
+  ],
+  "installer": "file equality and repeatability; ancestry gate retained in delivered installer and bypassed only in isolated test harness",
+  "limits": "No Supabase, full dependency build, SQL execution or browser test executed in assistant environment"
+}
