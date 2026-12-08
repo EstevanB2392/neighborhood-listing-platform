@@ -1,0 +1,57 @@
+{
+  "checkedAt": "2026-12-08T03:18:14.001Z",
+  "sourceBaseCommit": "36e9ed21a5f10e355891a5a38715dd7b88e240ac",
+  "passed": true,
+  "environment": "Local Supabase and Next production server; not hosted deployment",
+  "results": [
+    {
+      "name": "Unit/regression tests",
+      "passed": true
+    },
+    {
+      "name": "Lint",
+      "passed": true
+    },
+    {
+      "name": "Production build",
+      "passed": true
+    },
+    {
+      "name": "Rebuild dedicated local database from zero migrations",
+      "passed": true
+    },
+    {
+      "name": "Seed fictional Lab 5 users/records",
+      "passed": true
+    },
+    {
+      "name": "Lab 5 live RLS/API regression",
+      "passed": true
+    },
+    {
+      "name": "Seed fictional sponsor cases",
+      "passed": true
+    },
+    {
+      "name": "Lab 6 live eligibility/redirect/privacy regression",
+      "passed": true
+    },
+    {
+      "name": "Actual query-plan review",
+      "passed": true
+    },
+    {
+      "name": "Production browser: happy path, five failures, responsive, accessibility and impressions",
+      "passed": true
+    },
+    {
+      "name": "Production dependency audit",
+      "passed": true
+    },
+    {
+      "name": "Secret-pattern scan of current files and fetched history",
+      "passed": true
+    }
+  ],
+  "releaseStatus": "Not releasable until reviewed merges, exact main-commit CI, hosted/private-window smoke, usability and Lab 7 scope evidence"
+}
