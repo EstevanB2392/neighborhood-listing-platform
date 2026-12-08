@@ -1,0 +1,35 @@
+{
+  "passed": true,
+  "checkedAt": "2026-12-08T04:03:48.871Z",
+  "results": [
+    {
+      "name": "Existing unit regressions plus webhook protocol/durable store tests",
+      "passed": true
+    },
+    {
+      "name": "Lint",
+      "passed": true
+    },
+    {
+      "name": "Production build",
+      "passed": true
+    },
+    {
+      "name": "Official SDK signatures and production webhook/restart tests",
+      "passed": true
+    },
+    {
+      "name": "Reproducible local provider/application event reconciliation",
+      "passed": true
+    },
+    {
+      "name": "Production dependency audit",
+      "passed": true
+    },
+    {
+      "name": "Current source/fetched-history secret-pattern scan",
+      "passed": true
+    }
+  ],
+  "mode": "local simulator; no paid/hosted services required"
+}

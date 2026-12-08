@@ -67,3 +67,6 @@ supabase/signing_keys.json
 # Lab 8 generated browser diagnostics (selected evidence is saved under docs/evidence/lab8)
 /test-results/
 /playwright-report/
+
+# Lab 9 private local simulator config, consent/idempotency state and SQLite sidecars
+/.lab9/

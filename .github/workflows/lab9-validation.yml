@@ -1,0 +1,29 @@
+name: Lab 9 webhook simulator validation
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  simulator:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - name: Generate local simulator token without credentials in logs
+        run: node scripts/setup-lab9.mjs
+      - name: Validate simulator signatures, persistence, privacy and retries
+        run: npm run check:lab9
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lab9-simulator-${{ github.sha }}
+          path: docs/evidence/lab9/
+          retention-days: 14

@@ -1,0 +1,27 @@
+{
+  "passed": true,
+  "checkedAt": "2026-12-08T03:57:27.094648+00:00",
+  "unitGroups": 17,
+  "unitCommand": "node --test tests/lab9-protocol.test.mjs tests/lab9-store.test.mjs",
+  "stdout": "\u2714 parses form values without trimming; plus and encoded plus remain distinct (1.627784ms)\n\u2714 rejects duplicate decoded keys, malformed escapes, control characters and prototype keys (0.42114ms)\n\u2714 validates realistic SID, call status and synthetic fixture contacts (0.433988ms)\n\u2714 caller-supplied consent flags cannot grant SMS consent (0.15617ms)\n\u2714 only explicit STOP opts out; inbound START does not silently grant consent (0.3605ms)\n\u2714 rejects unexpected content types and actual oversized bytes without trusting headers (4.208169ms)\n\u2714 chunked body cap cancels an oversized stream (0.962405ms)\n\u2714 slow/incomplete body has a bounded read deadline (20.844225ms)\n\u2714 all form fields survive parsing for signature validation (1.197761ms)\n\u2714 rate limiter is bounded without an IP or identity key; clock is injectable (0.375593ms)\n\u2714 static XML and confirmation template contain project identity, no message/record verb (0.514507ms)\n\u2714 SMS default false, trusted consent and durable opt-out gate simulated outbox (3.95057ms)\n\u2714 duplicate call and database restart preserve one simulated message (1.370796ms)\n\u2714 unknown callback and recipient mismatch do not create callback state (1.79483ms)\n\u2714 duplicate and out-of-order status callbacks do not regress terminal status (1.293412ms)\n\u2714 independent concurrent processes claim one call atomically (70.540102ms)\n\u2714 stored rows and SQLite/WAL bytes contain no full fixture numbers or raw bodies (1.447428ms)\n\u2139 tests 17\n\u2139 suites 0\n\u2139 pass 17\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 162.782252\n",
+  "sourceSyntaxFiles": [
+    "src/lib/lab9/protocol.mjs",
+    "src/lib/lab9/store.mjs",
+    "src/lib/lab9/handler.mjs",
+    "src/app/api/telephony/voice/route.ts",
+    "src/app/api/telephony/sms/route.ts",
+    "src/app/api/telephony/status/route.ts",
+    "scripts/setup-lab9.mjs",
+    "tests/lab9-protocol.test.mjs",
+    "tests/helpers/lab9-store-worker.mjs",
+    "tests/lab9-store.test.mjs",
+    "scripts/lab9-runner.mjs",
+    "scripts/test-lab9-live.mjs",
+    "scripts/demo-lab9.mjs",
+    "scripts/check-lab9.mjs",
+    "next.config.ts"
+  ],
+  "workflowSyntax": "parsed",
+  "installer": "repeatability, source equality, existing log/ignore/env preservation and single Next external entry; real ancestry gate retained, bypassed only in isolated harness",
+  "limits": "No official SDK/Next production-route execution, dependency installation, full build/audit, CI or real provider interaction in assistant environment."
+}
