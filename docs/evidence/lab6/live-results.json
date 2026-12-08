@@ -1,0 +1,67 @@
+{
+  "checkedAt": "2026-12-08T01:53:11.582Z",
+  "passed": true,
+  "environment": "Real local Supabase Auth/PostgREST, RLS and Next production routes",
+  "results": [
+    {
+      "name": "three properties give exact, explicit coverage and house fallback",
+      "passed": true
+    },
+    {
+      "name": "repeated calls and irrelevant identity headers do not change selection",
+      "passed": true
+    },
+    {
+      "name": "unapproved property and malformed context requests are rejected",
+      "passed": true
+    },
+    {
+      "name": "public campaign RLS hides draft, inactive, expired and future records",
+      "passed": true
+    },
+    {
+      "name": "private notes denied at the column layer for anonymous and authenticated users",
+      "passed": true
+    },
+    {
+      "name": "valid click uses only stored approved URL and no-store/referrer protections",
+      "passed": true
+    },
+    {
+      "name": "click rejects arbitrary destinations, extra/duplicate parameters and unselected IDs",
+      "passed": true
+    },
+    {
+      "name": "stale clicks are rejected after expiry or pause",
+      "passed": true
+    },
+    {
+      "name": "sponsor deactivation invalidates existing click and impression eligibility",
+      "passed": true
+    },
+    {
+      "name": "stored but unallowlisted HTTPS hostname never becomes a paid redirect",
+      "passed": true
+    },
+    {
+      "name": "database rejects malformed ZIP lists, duplicate coverage and reversed windows",
+      "passed": true
+    },
+    {
+      "name": "impressions reject sensitive/extra fields and stale/no-match contexts",
+      "passed": true
+    },
+    {
+      "name": "valid impression stores only sponsor, placement, database timestamp and coarse page context",
+      "passed": true
+    },
+    {
+      "name": "anonymous and owner roles cannot read or directly insert impressions",
+      "passed": true
+    },
+    {
+      "name": "rendered page includes adjacent Sponsored disclosures and community fallback",
+      "passed": true
+    }
+  ]
+}

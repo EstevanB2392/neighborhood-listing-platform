@@ -14,7 +14,11 @@
     "setup:lab5": "node scripts/setup-lab5.mjs",
     "seed:lab5": "node scripts/seed-lab5.mjs",
     "check:lab5": "node scripts/check-lab5.mjs",
-    "scan:lab5": "node scripts/scan-lab5.mjs"
+    "scan:lab5": "node scripts/scan-lab5.mjs",
+    "setup:lab6": "node scripts/setup-lab6.mjs",
+    "seed:lab6": "node scripts/seed-lab6.mjs",
+    "test:lab6": "node --test tests/lab6-matching.test.mjs",
+    "check:lab6": "node scripts/check-lab6.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "2.120.0",

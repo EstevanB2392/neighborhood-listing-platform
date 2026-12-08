@@ -1,0 +1,39 @@
+{
+  "checkedAt": "2026-12-08T01:53:15.152Z",
+  "passed": true,
+  "results": [
+    {
+      "name": "Existing Lab 2/3/5 unit regression and Lab 6 matching tests",
+      "passed": true
+    },
+    {
+      "name": "Lint",
+      "passed": true
+    },
+    {
+      "name": "Production build",
+      "passed": true
+    },
+    {
+      "name": "Restore deterministic Lab 6 fixture",
+      "passed": true
+    },
+    {
+      "name": "Actual anonymous-RLS EXPLAIN ANALYZE",
+      "passed": true
+    },
+    {
+      "name": "Live matching, redirect, column privacy and restrained telemetry checks",
+      "passed": true
+    },
+    {
+      "name": "Production dependency audit has zero findings",
+      "passed": true
+    },
+    {
+      "name": "Current files and fetched-history secret-pattern scan",
+      "passed": true
+    }
+  ],
+  "browserVerification": "Pending actual user report; server-rendered HTML checks are not a visibility test"
+}
