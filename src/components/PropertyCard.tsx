@@ -26,16 +26,17 @@ export default function PropertyCard({ property }: PropertyCardProps) {
       <div className="relative h-52 w-full md:h-auto md:w-2/5">
         <Image
           src={property.imageUrl}
-          alt={`Front view of property at ${property.address}, ${property.city}`}
+          alt={property.imageUrl === "/property-placeholder.svg" ? "Illustrated house placeholder; not a photograph of this property" : `Property at ${property.address}, ${property.city}`}
           fill
+          sizes="(min-width: 768px) 336px, 100vw"
           className="object-cover"
         />
       </div>
 
       <div className="flex flex-1 flex-col gap-3 p-5">
-        <h2 className="text-xl font-semibold text-slate-900">
+        <h3 className="text-xl font-semibold text-slate-900">
           {property.address}
-        </h2>
+        </h3>
 
         <p className="text-slate-600">{property.city}</p>
 
